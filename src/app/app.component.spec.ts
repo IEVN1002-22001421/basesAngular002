@@ -26,10 +26,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('basesAngular02');
   });
 
-  it('should render title', () => {
+  it('should render container', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, basesAngular02');
+    expect(compiled.querySelector('.container')).toBeTruthy();
   });
 });

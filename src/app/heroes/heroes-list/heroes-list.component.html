@@ -1,0 +1,48 @@
+<p>heroeslist works!</p>
+
+<h1>List Dragon Ball</h1>
+<div class="card">
+  <div class="card-header">
+    Lista de Heroes
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-2">
+
+      </div>
+      <div class="col-md-4">
+        <input [(ngModel)]="listFilter" type="text" class="form-control" placeholder="Filtar Heroes">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <h3>Filtro:</h3>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped" *ngIf="heroes.length">
+        <thead>
+          <tr>
+            <th><button (click)="showImagen()" type="button" class="btn btn-primary">
+              {{muestraImg?'Ocultar':'Muestra'}}Imagen</button></th>
+            <th>Nombre:</th>
+            <th>Descripcion</th>
+            <th>Raza</th>
+            <th>KI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let heroes of heroes | heroesFilter:listFilter" >
+            <td>
+              <img *ngIf="muestraImg" [src]="heroes.imagen" alt="{{heroes.nombre}}" width="50">
+            </td>
+            <td>{{heroes.nombre}}</td>
+            <td>{{heroes.Descripcion}}</td>
+            <td>{{heroes.raza}}</td>
+            <td>{{heroes.KI}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
