@@ -1,46 +1,81 @@
-<link rel="stylesheet" href="cinepolis.component.css">
-<p>cinepolis works!</p>
+<div class="container py-4">
+  <div class="row">
+    <div class="col-12 text-center mb-4">
+      <h1 class="text-primary">Cinepolis</h1>
+    </div>
+  </div>
 
-<h1>Cinepolis</h1>
-<div class="row">
-  <div class="col-md-6 entradas-section">
-    <h2>Entradas</h2>
-    <div class="form-group">
-      <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" class="form-control" [(ngModel)]="nombre" name="nombre">
-      </div>
-      <div class="form-group">
-        <label for="cantidadCompradores">Cantidad Compradores</label>
-        <input type="number" id="cantidadCompradores" class="form-control" [(ngModel)]="cantidadCompradores" name="cantidadCompradores">
-      </div>
-      <div class="form-group">
-        <label>Tarjeta Cineco</label>
-        <div class="radio-group">
-          <input type="radio" id="tarjetaSi" name="tarjetaCineco" [value]="true" [(ngModel)]="usaCineco" class="ms-3">
-          <label for="tarjetaSi">Sí</label>
-          <input type="radio" id="tarjetaNo" name="tarjetaCineco" [value]="false" [(ngModel)]="usaCineco" class="ms-3">
-          <label for="tarjetaNo">No</label>
+  <div class="container">
+  <img src="data:image/png;base64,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" alt="Logo de la empresa" class="logo">
+
+
+
+</div>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100 border-primary">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0">Entradas </h2>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="nombre" class="form-label text-primary">Nombre</label>
+            <input type="text" id="nombre" class="form-control border-primary" [(ngModel)]="nombre" name="nombre">
+          </div>
+          <div class="mb-3">
+            <label for="cantidadCompradores" class="form-label text-primary">Cantidad Compradores</label>
+            <input type="number" id="cantidadCompradores" class="form-control border-primary" [(ngModel)]="cantidadCompradores" name="cantidadCompradores">
+          </div>
+          <div class="mb-3">
+            <label for="cantidadBoletas" class="form-label text-primary">Cantidad De Boletas</label>
+            <input type="number" id="cantidadBoletas" class="form-control border-primary" [(ngModel)]="cantidadBoletas" name="cantidadBoletas">
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-primary">Tarjeta Cineco</label>
+            <div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input border-primary" type="radio" id="tarjetaSi" name="tarjetaCineco" [value]="true" [(ngModel)]="usaCineco">
+                <label class="form-check-label text-primary" for="tarjetaSi">Sí</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input border-primary" type="radio" id="tarjetaNo" name="tarjetaCineco" [value]="false" [(ngModel)]="usaCineco">
+                <label class="form-check-label text-primary" for="tarjetaNo">No</label>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="form-group">
-        <label for="cantidadBoletas">Cantidad De Boletas</label>
-        <input type="number" id="cantidadBoletas" class="form-control" [(ngModel)]="cantidadBoletas" name="cantidadBoletas">
-      </div>
     </div>
 
-    <div class="col-md-6 salidas-section">
-      <h2>Salidas</h2>
-      <div class="form-group">
-        <label for="valorPagar">Valor a pagar</label>
-        <input type="text" id="valorPagar" class="form-control" [ngModel]="valorTotal | currency" readonly>
+    <div class="">
+      <div class="card shadow-sm h-100 border-primary">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0">el mejor precio</h2>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="valorPagar" class="form-label text-primary">Valor a pagar</label>
+             <p class="form-label text-primary">{{ resultadoMensaje }}</p>
+<!--         <input type="text" id="valorPagar" class="form-control-plaintext text-primary currency-input" [ngModel]="valorTotal | currency" readonly>
+ -->            <input type="text" id="valorPagar" class="form-control-plaintext text-primary" [ngModel]="valorTotal | currency" readonly>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="acciones-section">
-    <h2>Acciones</h2>
-    <div class="button-group">
-      <button class="btn btn-primary mt-3" (click)="procesar()">Procesar</button>
-      <button class="btn btn-secondary mt-3">Salir</button>
+  <div class="row mt-4">
+    <div class="col-12 text-center">
+      <div class="card shadow-sm border-primary">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0">elija una opcion</h2>
+
+        </div>
+        <div class="card-body d-grid gap-2 d-sm-block">
+          <button class="btn btn-primary" (click)="procesar()">Procesar</button>
+          <button class="btn btn-secondary">Salir</button>
+        </div>
+      </div>
     </div>
   </div>
+</div>

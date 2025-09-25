@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { HeroesFilterPipe } from './heroes/heroes-filter.pipe';
 import { OperasBasComponent } from './formularios/operas-bas/operas-bas.component';
 import { CinepolisComponent } from './formularios/cinepolis/cinepolis.component';
+import { ResistenciaComponent } from './formularios/resistencia/resistencia.component';
 
 @NgModule({
   declarations: [
@@ -16,6 +17,7 @@ import { CinepolisComponent } from './formularios/cinepolis/cinepolis.component'
     HeroesFilterPipe,
     OperasBasComponent,
     CinepolisComponent,
+    ResistenciaComponent,
   ],
   imports: [
     BrowserModule,

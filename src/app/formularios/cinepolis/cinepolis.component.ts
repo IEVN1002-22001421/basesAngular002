@@ -12,24 +12,22 @@ export class CinepolisComponent {
   cantidadBoletas: number = 0;
   usaCineco:boolean = false;
 
-  valorTotal:number = 0;
-
-  constructor() { }
+  valorTotal: number = 0;
+  resultadoMensaje: string = '';
 
   procesar(): void {
-    const precioBoleta = 100;
+    const precioBoleta = 12;
     let subtotal = this.cantidadBoletas * precioBoleta;
 
-    if (this.cantidadBoletas > 7) {
-      alert("xd");
-      this.valorTotal = 0;
-      return;
+    if (this.cantidadBoletas > (this.cantidadCompradores * 7)) {
+        this.resultadoMensaje = "No se puede vender más de 7 boletos por persona.";
+        this.valorTotal = 0;
+        return;
     }
-
 
     if (this.cantidadBoletas > 5) {
       subtotal *= 0.85;
-    } else if (this.cantidadBoletas >= 3 && this.cantidadBoletas <= 5) {
+    } else if (this.cantidadBoletas >= 3) {
       subtotal *= 0.90;
     }
 
@@ -38,5 +36,6 @@ export class CinepolisComponent {
     }
 
     this.valorTotal = subtotal;
-}
+    this.resultadoMensaje = `${this.nombre}, el precio a pagar es:`;
+  }
 }
