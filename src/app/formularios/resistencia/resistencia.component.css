@@ -1,0 +1,132 @@
+.contenedor-principal {
+    width: 750px;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+.contenedor-bandas {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.columna-banda {
+    width: 150px;
+    margin-right: 20px;
+    border: 1px solid #000;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.encabezado-banda {
+    text-align: center;
+    border-bottom: 1px solid #000;
+    padding: 5px;
+    background-color: #e0e0e0;
+    font-size: 14px;
+}
+
+.lista-banda {
+    padding: 5px;
+}
+
+.fila-color {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2px;
+    height: 20px;
+}
+
+.celda-color {
+    flex-grow: 1;
+    padding: 1px 3px;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: left;
+    height: 100%;
+    line-height: 18px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+    color: black;
+}
+
+.contenedor-tolerancia-boton {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+.contenedor-tolerancia {
+    border: 1px solid #000;
+    padding: 5px;
+    margin-right: 30px;
+}
+
+.fila-tolerancia {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.celda-tolerancia {
+    padding: 3px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+}
+
+.boton-calcular {
+    padding: 5px 15px;
+    background-color: #e0e0e0;
+    border: 1px solid #555;
+    cursor: pointer;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.tabla-resultados {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.tabla-resultados th {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: center;
+    background-color: #f0f0f0;
+}
+
+.tabla-resultados td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: center;
+}
+
+.resultado-color {
+    color: #000;
+}
+
+.Negro, .Marrón, .Rojo, .Verde, .Azul, .Violeta, .Gris {
+    color: white !important;
+}
+
+.Negro { background-color: #000000; }
+.Marrón { background-color: #a52a2a; }
+.Rojo { background-color: #ff0000; }
+.Naranja { background-color: #ffa500; }
+.Amarillo { background-color: #ffff00; }
+.Verde { background-color: #008000; }
+.Azul { background-color: #0000ff; }
+.Violeta, .Morado { background-color: #800080; }
+.Gris { background-color: #808080; }
+.Blanco {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    color: black;
+}
+
+.Dorado { background-color: #ffd700; }
+.Plateado { background-color: #c0c0c0; }

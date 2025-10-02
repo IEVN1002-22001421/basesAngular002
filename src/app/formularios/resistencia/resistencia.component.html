@@ -1,100 +1,139 @@
+<link rel="stylesheet" href="resistencia.component.css">
+<div class="contenedor-principal">
 
+    <div class="contenedor-bandas">
 
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-auto">
-      <table class="table table-bordered text-center">
+        <div class="columna-banda">
+            <div class="encabezado-banda">1ra. Banda</div>
+            <div class="lista-banda">
+                <div *ngFor="let color of colores; let i = index"
+                     class="fila-color">
+
+                    <input
+                        type="radio"
+                        name="banda1"
+                        [id]="'b1-' + i"
+                        [checked]="resistencia.bandas[0].nombre === color.nombre"
+                        (click)="actualizarBanda(color, 0)"
+                    >
+                    <label [for]="'b1-' + i"
+                           class="celda-color"
+                           [class]="color.nombre">
+                        {{ i }}
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="columna-banda">
+            <div class="encabezado-banda">2da. Banda</div>
+            <div class="lista-banda">
+                <div *ngFor="let color of colores; let i = index"
+                     class="fila-color">
+
+                    <input
+                        type="radio"
+                        name="banda2"
+                        [id]="'b2-' + i"
+                        [checked]="resistencia.bandas[1].nombre === color.nombre"
+                        (click)="actualizarBanda(color, 1)"
+                    >
+                    <label [for]="'b2-' + i"
+                           class="celda-color"
+                           [class]="color.nombre">
+                        {{ i }}
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="columna-banda">
+            <div class="encabezado-banda">3ra. Banda Multiplicador</div>
+            <div class="lista-banda">
+                <div *ngFor="let color of colores; let i = index"
+                     class="fila-color">
+
+                    <input
+                        type="radio"
+                        name="banda3"
+                        [id]="'b3-' + i"
+                        [checked]="resistencia.bandas[2].nombre === color.nombre"
+                        (click)="actualizarBanda(color, 2)"
+                    >
+                    <label [for]="'b3-' + i"
+                           class="celda-color"
+                           [class]="color.nombre">
+                        x{{ getMultiplicador(i) }}
+                    </label>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="contenedor-tolerancia-boton">
+
+        <div class="contenedor-tolerancia">
+            <div *ngFor="let tolerancia of tolerancias"
+                 class="fila-tolerancia">
+
+                <input
+                    type="radio"
+                    name="tolerancia"
+                    [id]="'tol-' + tolerancia.valor"
+                    [checked]="resistencia.tolerancia.nombre === tolerancia.nombre"
+                    (click)="actualizarTolerancia(tolerancia)"
+                >
+                <label [for]="'tol-' + tolerancia.valor"
+                       class="celda-tolerancia"
+                       [class]="tolerancia.nombre">
+                    {{ tolerancia.nombre }} {{ tolerancia.valor }}%
+                </label>
+            </div>
+        </div>
+
+        <button (click)="calcular()" class="boton-calcular">
+            Calcular
+        </button>
+    </div>
+
+    <table class="tabla-resultados">
         <thead>
-          <tr>
-            <th colspan="2" class="bg-secondary text-white">1ra. Banda</th>
-          </tr>
+            <tr>
+                <th class="th-color">Color1</th>
+                <th class="th-color">Color2</th>
+                <th class="th-color">Color3</th>
+                <th class="th-color">tolerancia</th>
+                <th class="th-valor">Valor</th>
+                <th class="th-valor">Valor máximo</th>
+                <th class="th-valor">Valor mínimo</th>
+            </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-dark text-white">0</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-brown">1</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-danger text-white">2</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom bg-dark"></div>
-              </div>
-            </td>
-            <td class="bg-orange">3</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-warning">4</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-success text-white">5</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-primary text-white">6</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-purple text-white">7</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-secondary">8</td>
-          </tr>
-          <tr>
-            <td>
-              <div class="d-flex justify-content-center align-items-center" style="height: 30px;">
-                <div class="rounded-circle rounded-circle-custom"></div>
-              </div>
-            </td>
-            <td class="bg-white">9</td>
-          </tr>
+            <tr>
+                <td class="resultado-color" [class]="resistencia.bandas[0].nombre">
+                    {{ resistencia.bandas[0].nombre }}
+                </td>
+                <td class="resultado-color" [class]="resistencia.bandas[1].nombre">
+                    {{ resistencia.bandas[1].nombre }}
+                </td>
+                <td class="resultado-color" [class]="resistencia.bandas[2].nombre">
+                    {{ resistencia.bandas[2].nombre }}
+                </td>
+                <td class="resultado-tolerancia" [class]="resistencia.tolerancia.nombre">
+                    {{ resistencia.tolerancia.nombre }} {{ resistencia.tolerancia.valor }}%
+                </td>
+                <td class="resultado-valor">
+                    {{ valorFinal }}
+                </td>
+                <td class="resultado-valor">
+                    {{ valorMaximo }}
+                </td>
+                <td class="resultado-valor">
+                    {{ valorMinimo }}
+                </td>
+            </tr>
         </tbody>
-      </table>
-    </div>
-  </div>
+    </table>
+
 </div>
-
-
-
